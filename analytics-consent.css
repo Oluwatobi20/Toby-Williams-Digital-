@@ -21,3 +21,6 @@
 .twd-cookie-accept{background:#0ca9a6;color:#fff}
 .twd-cookie-actions button:focus-visible,.twd-cookie-settings:focus-visible{outline:3px solid #79f7e9;outline-offset:3px}
 @media(max-width:700px){.twd-cookie-banner{padding:14px 17px}.twd-cookie-actions{gap:9px}.twd-cookie-actions button{font-size:.8rem}}
+
+/* Give both consent choices equal prominence. */
+.twd-cookie-actions .twd-cookie-accept,.twd-cookie-actions .twd-cookie-reject{flex:1;background:#102c3c;color:#f3fbfd}
