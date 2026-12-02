@@ -92,13 +92,11 @@
       banner.id = 'twd-cookie-banner';
       banner.className = 'twd-cookie-banner';
       banner.setAttribute('aria-label', 'Optional cookie choices');
-      banner.innerHTML = '<div class="twd-cookie-inner"><div><strong>Help us improve this website</strong><p>Choose whether to allow Google Analytics and Meta advertising measurement. <a href="privacy.html">Read our privacy notice</a>.</p></div><div class="twd-cookie-actions"><label><input type="checkbox" name="analytics"> Analytics</label><label><input type="checkbox" name="advertising"> Advertising</label><button type="button" class="twd-cookie-reject">Reject optional cookies</button><button type="button" class="twd-cookie-accept">Save choices</button></div></div>';
+      banner.innerHTML = '<div class="twd-cookie-inner"><div><strong>Help us improve this website</strong><p>Optional cookies let us measure website visits with Google Analytics and ad performance with Meta. <a href="privacy.html">Read our privacy notice</a>.</p></div><div class="twd-cookie-actions"><button type="button" class="twd-cookie-reject">Reject optional cookies</button><button type="button" class="twd-cookie-accept">Accept optional cookies</button></div></div>';
       document.body.appendChild(banner);
       banner.querySelector('.twd-cookie-reject').addEventListener('click', () => saveConsent('rejected', 'rejected'));
-      banner.querySelector('.twd-cookie-accept').addEventListener('click', () => saveConsent(banner.querySelector('[name=analytics]').checked ? 'accepted' : 'rejected', banner.querySelector('[name=advertising]').checked ? 'accepted' : 'rejected'));
+      banner.querySelector('.twd-cookie-accept').addEventListener('click', () => saveConsent('accepted', 'accepted'));
     }
-    banner.querySelector('[name=analytics]').checked = consent === 'accepted';
-    banner.querySelector('[name=advertising]').checked = advertising === 'accepted';
     banner.hidden = false;
   }
 
